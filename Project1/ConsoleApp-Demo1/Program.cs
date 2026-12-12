@@ -222,6 +222,12 @@ do
 while (string.Equals(loopLetter, "Y", StringComparison.OrdinalIgnoreCase));
 #endregion
 
+#region 使用单独的计算类获取税额
+double subtotal = 49.9;
+double tax = Calculator.CalculateTax(subtotal, taxRate: 0.04);
+double total = Calculator.CalculateTotal(subtotal, tax);
+Console.WriteLine($"税后总金额为：{total:c}");
+#endregion
 #endif
 
 using ConsoleApp_Demo1;
@@ -233,10 +239,23 @@ class Program
 {
     public static void Main()
     {
-        double subtotal = 49.9;
-        double tax = Calculator.CalculateTax(subtotal, taxRate: 0.04);
-        double total = Calculator.CalculateTotal(subtotal, tax);
-        Console.WriteLine($"税后总金额为：{total:c}");
+        string timeNow; //当前时间
+        string path = "D:\\Test File.txt"; //日志文件地址
+        string[] taskArr = { "程序已启动...", "程序运行中...", "程序结束中...", "程序已结束..." };
+        File.WriteAllText(path, string.Empty); //清空当前txt文件内容
+        foreach (string task in taskArr)
+        {
+            timeNow = DateTime.Now.ToString("G");
+            File.AppendAllText(path, $"[{timeNow}]\t{task}\n");
+        }
+
+        string? line;
+        using StreamReader reader = new StreamReader(path);
+        while ((line = reader.ReadLine()) != null)
+        {
+            Console.WriteLine(line);
+        }
+
     }
 
     public class Student
