@@ -228,6 +228,61 @@ double tax = Calculator.CalculateTax(subtotal, taxRate: 0.04);
 double total = Calculator.CalculateTotal(subtotal, tax);
 Console.WriteLine($"税后总金额为：{total:c}");
 #endregion
+
+#region 模拟日志文件输出和写入
+string timeNow; //当前时间
+string path = "D:\\Test File.txt"; //日志文件地址
+string[] taskArr = { "程序已启动...", "程序运行中...", "程序结束中...", "程序已结束..." };
+File.WriteAllText(path, string.Empty); //清空当前txt文件内容
+foreach (string task in taskArr)
+{
+    timeNow = DateTime.Now.ToString("G");
+    File.AppendAllText(path, $"[{timeNow}]\t{task}\n");
+}
+
+string? line;
+using StreamReader reader = new StreamReader(path);
+while ((line = reader.ReadLine()) != null)
+{
+    Console.WriteLine(line);
+}
+#endregion
+
+#region 使用两种不同判断方式实现FizzBuzz
+//使用if条件判断实现FizzBuzz
+for (int i = 1; i <= 100; i++)
+{
+    if (i % 3 == 0 && i % 5 == 0)
+    {
+        Console.WriteLine($"{i} - FizzBuzz");
+    }
+    else if (i % 3 == 0)
+    {
+        Console.WriteLine($"{i} - Fizz");
+    }
+    else if (i % 5 == 0)
+    {
+        Console.WriteLine($"{i} - Buzz");
+    }
+    else
+    {
+        Console.WriteLine(i);
+    }
+}
+
+//使用switch加条件判断(when)实现FizzBuzz
+for (int i = 1; i <= 100; i++)
+{
+    string output = i switch
+    {
+        _ when i % 3 == 0 && i % 5 == 0 => $"{i} - FizzBuzz",
+        _ when i % 3 == 0 => $"{i} - Fizz",
+        _ when i % 5 == 0 => $"{i} - Buzz",
+        _ => $"{i}"
+    };
+    Console.WriteLine(output);
+}
+#endregion
 #endif
 
 using ConsoleApp_Demo1;
@@ -239,22 +294,6 @@ class Program
 {
     public static void Main()
     {
-        string timeNow; //当前时间
-        string path = "D:\\Test File.txt"; //日志文件地址
-        string[] taskArr = { "程序已启动...", "程序运行中...", "程序结束中...", "程序已结束..." };
-        File.WriteAllText(path, string.Empty); //清空当前txt文件内容
-        foreach (string task in taskArr)
-        {
-            timeNow = DateTime.Now.ToString("G");
-            File.AppendAllText(path, $"[{timeNow}]\t{task}\n");
-        }
-
-        string? line;
-        using StreamReader reader = new StreamReader(path);
-        while ((line = reader.ReadLine()) != null)
-        {
-            Console.WriteLine(line);
-        }
 
     }
 
