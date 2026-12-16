@@ -283,6 +283,35 @@ for (int i = 1; i <= 100; i++)
     Console.WriteLine(output);
 }
 #endregion
+
+#region 使用do-while循环实现英雄和怪物的战斗
+int healthHero = 10;
+int healthMonster = 10;
+Random random = new Random();
+do
+{
+    Console.WriteLine("英雄发起攻击");
+    int attackValue = random.Next(1, 11);
+    healthMonster -= attackValue;
+    Console.WriteLine($"怪物受到{attackValue}点伤害，生命值剩余{healthMonster}");
+    if (healthMonster > 0)
+    {
+        Console.WriteLine("怪物发起攻击");
+        attackValue = random.Next(1, 11);
+        healthHero -= attackValue;
+        Console.WriteLine($"英雄受到{attackValue}点伤害，生命值剩余{healthHero}");
+    }
+} while (healthHero > 0 && healthMonster > 0);
+
+if (healthHero > healthMonster)
+{
+    Console.WriteLine("英雄获胜");
+}
+else
+{
+    Console.WriteLine("怪物获胜");
+}
+#endregion
 #endif
 
 using ConsoleApp_Demo1;
@@ -294,6 +323,58 @@ class Program
 {
     public static void Main()
     {
+        //int validNum = 0;
+        //do
+        //{
+        //    Console.WriteLine("请输入整数5~10");
+        //    string? read = Console.ReadLine();
+        //    if (int.TryParse(read, out int num))
+        //    {
+        //        if (num < 5 || num > 10)
+        //        {
+        //            Console.WriteLine("当前输入的数字不在规定范围内，请重新输入");
+        //            continue;
+        //        }
+        //        Console.WriteLine($"有效输入，当前值为：{num}");
+        //        validNum = num;
+        //    }
+        //    else
+        //    {
+        //        Console.WriteLine("无效输入，请输入正确的数字");
+        //    }
+        //} while (validNum < 5 || validNum > 10);
+
+        bool isValid = false;
+        string userName = string.Empty;
+        do
+        {
+            Console.WriteLine("请输入用户权限名称：[Administrator、Manager、User]");
+            string? input = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(input))
+            {
+                Console.WriteLine("无效输入，请重新输入");
+                continue;
+            }
+            input = input.Trim().ToLower();
+            isValid = input switch
+            {
+                "administrator" => true,
+                "manager" => true,
+                "user" => true,
+                _ => false
+            };
+            if (isValid)
+            {
+                userName = input;
+            }
+            else
+            {
+                Console.WriteLine("用户名不合规，请输入以下其中一种：[Administrator、Manager、User]");
+            }
+
+        } while (isValid == false);
+        Console.WriteLine($"输入完成，当前用户名为：{userName}");
+
 
     }
 
