@@ -312,68 +312,120 @@ else
     Console.WriteLine("怪物获胜");
 }
 #endregion
+
+#region do-while循环练习和switch练习
+/* 练习do-while循环
+int validNum = 0;
+do
+{
+    Console.WriteLine("请输入整数5~10");
+    string? read = Console.ReadLine();
+    if (int.TryParse(read, out int num))
+    {
+        if (num < 5 || num > 10)
+        {
+            Console.WriteLine("当前输入的数字不在规定范围内，请重新输入");
+            continue;
+        }
+        Console.WriteLine($"有效输入，当前值为：{num}");
+        validNum = num;
+    }
+    else
+    {
+        Console.WriteLine("无效输入，请输入正确的数字");
+    }
+} while (validNum < 5 || validNum > 10);
+ */
+
+/* 练习switch结构和do-while循环
+bool isValid = false;
+string userName = string.Empty;
+do
+{
+    Console.WriteLine("请输入用户权限名称：[Administrator、Manager、User]");
+    string? input = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(input))
+    {
+        Console.WriteLine("无效输入，请重新输入");
+        continue;
+    }
+    input = input.Trim().ToLower();
+    isValid = input switch
+    {
+        "administrator" => true,
+        "manager" => true,
+        "user" => true,
+        _ => false
+    };
+    if (isValid)
+    {
+        userName = input;
+    }
+    else
+    {
+        Console.WriteLine("用户名不合规，请输入以下其中一种：[Administrator、Manager、User]");
+    }
+
+} while (isValid == false);
+Console.WriteLine($"输入完成，当前用户名为：{userName}");
+ */
+
+/* 练习字符串分割过滤
+string[] myStrings = new string[2]
+{
+    "I like pizza. I like roast chicken. I like salad.",
+    "I like all three of the menu choices"
+};
+
+List<string> outputList = new List<string>();
+
+foreach (var item in myStrings)
+{
+    string[] splitArr = item.Split('.', StringSplitOptions.RemoveEmptyEntries); //第二个参数用于剔除空白选项
+
+    foreach (var txt in splitArr)
+    {
+        outputList.Add(txt.Trim());
+    }
+}
+
+foreach (var txt in outputList)
+{
+    Console.WriteLine(txt);
+}
+ */
+#endregion
 #endif
 
 using ConsoleApp_Demo1;
 using System;
 using System.Diagnostics.Metrics;
 using Billing;
+using System.Collections;
 
 class Program
 {
     public static void Main()
     {
-        //int validNum = 0;
-        //do
-        //{
-        //    Console.WriteLine("请输入整数5~10");
-        //    string? read = Console.ReadLine();
-        //    if (int.TryParse(read, out int num))
-        //    {
-        //        if (num < 5 || num > 10)
-        //        {
-        //            Console.WriteLine("当前输入的数字不在规定范围内，请重新输入");
-        //            continue;
-        //        }
-        //        Console.WriteLine($"有效输入，当前值为：{num}");
-        //        validNum = num;
-        //    }
-        //    else
-        //    {
-        //        Console.WriteLine("无效输入，请输入正确的数字");
-        //    }
-        //} while (validNum < 5 || validNum > 10);
+        Console.WriteLine("欢迎使用宠物管理系统！请输入对应的数字进行下一步功能");
+        Console.WriteLine("1. 显示所有宠物信息");
+        Console.WriteLine("2. 添加宠物信息");
 
-        bool isValid = false;
-        string userName = string.Empty;
-        do
+
+        string? input = Console.ReadLine();
+        if (int.TryParse(input,out int num))
         {
-            Console.WriteLine("请输入用户权限名称：[Administrator、Manager、User]");
-            string? input = Console.ReadLine();
-            if (string.IsNullOrWhiteSpace(input))
+            switch (num)
             {
-                Console.WriteLine("无效输入，请重新输入");
-                continue;
-            }
-            input = input.Trim().ToLower();
-            isValid = input switch
-            {
-                "administrator" => true,
-                "manager" => true,
-                "user" => true,
-                _ => false
-            };
-            if (isValid)
-            {
-                userName = input;
-            }
-            else
-            {
-                Console.WriteLine("用户名不合规，请输入以下其中一种：[Administrator、Manager、User]");
-            }
+                case 1:
 
-        } while (isValid == false);
-        Console.WriteLine($"输入完成，当前用户名为：{userName}");
+                    break;
+                default:
+                    break;
+            }
+        }
+
+
 
 
     }
