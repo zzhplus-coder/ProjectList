@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37628.2 d17.14
+VisualStudioVersion = 17.14.37628.2
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp-Demo1", "ConsoleApp-Demo1\ConsoleApp-Demo1.csproj", "{F06E5AC8-DF17-49D1-981A-47C145154F86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AnimalsManagement", "AnimalsManagement\AnimalsManagement.csproj", "{7266FA77-E424-4FC3-B831-C531ED1A1A87}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{F06E5AC8-DF17-49D1-981A-47C145154F86}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F06E5AC8-DF17-49D1-981A-47C145154F86}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F06E5AC8-DF17-49D1-981A-47C145154F86}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7266FA77-E424-4FC3-B831-C531ED1A1A87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7266FA77-E424-4FC3-B831-C531ED1A1A87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7266FA77-E424-4FC3-B831-C531ED1A1A87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7266FA77-E424-4FC3-B831-C531ED1A1A87}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
