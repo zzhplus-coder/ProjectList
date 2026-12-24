@@ -4,6 +4,9 @@
     {
         static void Main()
         {
+            Service service = new Service();
+            List<Animal> animals = service.InitAnimalsList(); //获取初始动物信息
+
             bool isEnd = false; //判断程序是否要继续运行
             do
             {
@@ -20,10 +23,10 @@
                     switch (num)
                     {
                         case 1:
-
+                            service.ShowAllAnimals(animals);
                             break;
                         case 2:
-
+                            service.AddAnimals(animals);
                             break;
                         case 3:
                             Console.WriteLine("Testing");
@@ -44,8 +47,7 @@
                 {
                     Console.WriteLine("无效输入\n");
                 }
-            } while (isEnd == false);
-
+            } while (!isEnd);
         }
     }
 }

@@ -14,9 +14,9 @@ namespace AnimalsManagement
         public required string ID { get; set; }
 
         /// <summary>
-        /// 宠物品种
+        /// 宠物类型
         /// </summary>
-        public required string Breed { get; set; }
+        public required string Type { get; set; }
 
         /// <summary>
         /// 宠物年龄

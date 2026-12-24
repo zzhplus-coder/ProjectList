@@ -407,27 +407,14 @@ class Program
 {
     public static void Main()
     {
-        Console.WriteLine("欢迎使用宠物管理系统！请输入对应的数字进行下一步功能");
-        Console.WriteLine("1. 显示所有宠物信息");
-        Console.WriteLine("2. 添加宠物信息");
-
-
-        string? input = Console.ReadLine();
-        if (int.TryParse(input,out int num))
+        int[] nums = new int[] { 9, 2, 3, 4, 6, 1, 5, 10, 7, 8 };
+        for (int i = 0; i < nums.Length - 1; i++)
         {
-            switch (num)
+            for (int j = 0; j < nums.Length - 1; j++)
             {
-                case 1:
 
-                    break;
-                default:
-                    break;
             }
         }
-
-
-
-
     }
 
     public class Student
