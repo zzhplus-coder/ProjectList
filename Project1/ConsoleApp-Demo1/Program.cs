@@ -395,6 +395,40 @@ foreach (var txt in outputList)
 }
  */
 #endregion
+
+#region 冒泡排序算法练习
+int[] nums = new int[] { 5, 3, 4, 0, 1, 2 };
+for (int i = 0; i < nums.Length; i++)
+{
+    string output = i == (nums.Length - 1) ? $"{nums[i]}\n" : $"{nums[i]}, ";
+    Console.Write(output); //展示最开始未排序的数字串
+}
+
+for (int i = 0; i < nums.Length - 1; i++)
+{
+    bool swapped = false; //每轮开始默认没有发生交换
+    for (int j = 0; j < nums.Length - 1 - i; j++) //每次排序完成当前数已经位于数组最末尾了，所以可以剔除比较
+    {
+        if (nums[j] > nums[j + 1])
+        {
+            int temp = nums[j];
+            nums[j] = nums[j + 1];
+            nums[j + 1] = temp;
+            swapped = true; //发生了交换
+        }
+        for (int y = 0; y < nums.Length; y++)
+        {
+            string output = y == (nums.Length - 1) ? $"{nums[y]}\n" : $"{nums[y]}, ";
+            Console.Write(output); //展示逐步比较数字的过程，并打印出数字串
+        }
+    }
+    if (!swapped)
+    {
+        break; //如果一整个循环比较都没有发生交换，就证明数组已经排序完成，提前结束
+    }
+    Console.WriteLine("\n");
+}
+#endregion
 #endif
 
 using ConsoleApp_Demo1;
@@ -407,13 +441,41 @@ class Program
 {
     public static void Main()
     {
-        int[] nums = new int[] { 9, 2, 3, 4, 6, 1, 5, 10, 7, 8 };
+        int[] nums = new int[] { 5, 3, 4, 0, 1, 2 };
+        for (int i = 0; i < nums.Length; i++)
+        {
+            string output = i == (nums.Length - 1) ? $"{nums[i]}\n" : $"{nums[i]}, ";
+            Console.Write(output); //展示最开始未排序的数字串
+        }
+
         for (int i = 0; i < nums.Length - 1; i++)
         {
-            for (int j = 0; j < nums.Length - 1; j++)
+            bool swapped = false; //每轮开始默认没有发生交换
+            for (int j = 0; j < nums.Length - 1 - i; j++) //每次排序完成当前数已经位于数组最末尾了，所以可以剔除比较
             {
-
+                if (nums[j] < nums[j + 1])
+                {
+                    int temp = nums[j];
+                    nums[j] = nums[j + 1];
+                    nums[j + 1] = temp;
+                    swapped = true; //发生了交换
+                    for (int y = 0; y < nums.Length; y++)
+                    {
+                        string output = y == (nums.Length - 1) ? $"{nums[y]}\n" : $"{nums[y]}, ";
+                        Console.Write(output); //展示逐步比较数字的过程，并打印出数字串
+                    }
+                }
+                //for (int y = 0; y < nums.Length; y++)
+                //{
+                //    string output = y == (nums.Length - 1) ? $"{nums[y]}\n" : $"{nums[y]}, ";
+                //    Console.Write(output); //展示逐步比较数字的过程，并打印出数字串
+                //}
             }
+            if (!swapped)
+            {
+                break; //如果一整个循环比较都没有发生交换，就证明数组已经排序完成，提前结束
+            }
+            Console.Write("A\n");
         }
     }
 
