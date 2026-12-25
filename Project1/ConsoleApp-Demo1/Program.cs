@@ -429,6 +429,87 @@ for (int i = 0; i < nums.Length - 1; i++)
     Console.WriteLine("\n");
 }
 #endregion
+
+#region 数据类型练习Demo
+int num = (int)1.5123m;
+int num1 = Convert.ToInt32(1.4999m);
+
+Console.WriteLine(num);
+Console.WriteLine(num1);
+
+string[] values = { "12.3", "45", "ABC", "11", "DEF" };
+double count = 0;
+string text = string.Empty;
+foreach (var item in values)
+{
+    if (double.TryParse(item, out double num))
+    {
+        count += num;
+    }
+    else
+    {
+        text += item;
+    }
+}
+Console.WriteLine($"message: {text}");
+Console.WriteLine($"total: {count}");
+
+int value1 = 11;
+decimal value2 = 6.2m;
+float value3 = 4.3f;
+
+// 在这里编写代码以设置 result1
+// 你需要将结果四舍五入到最接近的整数（不要只是截断）
+int result1 = Convert.ToInt32(value1 / value2);
+Console.WriteLine($"用 value2 除 value1，并把结果显示为整数: {result1}");
+
+// 在这里写你的代码来设置 result2
+decimal result2 = value2 / (decimal)value3;
+Console.WriteLine($"用 value3 除以 value2，然后以小数形式显示结果: {result2}");
+
+// 在这里写代码来设置 result3
+float result3 = value3 / value1;
+Console.WriteLine($"用 value1 除 value3，并以浮点数显示结果: {result3}");
+#endregion
+
+#region 数组操作练习
+string[] myArray = new string[] { "B14", "A11", "B12", "A13" };
+
+Console.WriteLine("正在对数组进行排序....");
+Array.Sort(myArray); //对数组进行默认排序，字母A-Z，数字0-9
+foreach (var array in myArray)
+{
+    Console.WriteLine($"-- {array}");
+}
+
+Console.WriteLine("正在对数组进行反转....");
+Array.Reverse(myArray); //数组顺序反转(整个倒过来)
+foreach (var array in myArray)
+{
+    Console.WriteLine($"-- {array}");
+}
+
+Console.WriteLine("正在清除数组中第1, 2个元素的数据....");
+Array.Clear(myArray, 0, 2); //清除数组中从索引[0]开始的2个元素的数据
+foreach (var array in myArray)
+{
+    Console.WriteLine($"-- {array}");
+}
+
+Console.WriteLine("正在增加数组长度....");
+Array.Resize(ref myArray, 6); //把数组长度增加到6
+foreach (var array in myArray)
+{
+    Console.WriteLine($"-- {array}");
+}
+
+Console.WriteLine("正在缩短数组长度....");
+Array.Resize(ref myArray, 3); //把数组长度缩短到3
+foreach (var array in myArray)
+{
+    Console.WriteLine($"-- {array}");
+}
+#endregion
 #endif
 
 using ConsoleApp_Demo1;
@@ -441,42 +522,40 @@ class Program
 {
     public static void Main()
     {
-        int[] nums = new int[] { 5, 3, 4, 0, 1, 2 };
-        for (int i = 0; i < nums.Length; i++)
-        {
-            string output = i == (nums.Length - 1) ? $"{nums[i]}\n" : $"{nums[i]}, ";
-            Console.Write(output); //展示最开始未排序的数字串
-        }
+        //string value = "ABC123";
+        //char[] valueArray = value.ToCharArray();
+        //Array.Reverse(valueArray);
+        //string result = new string(valueArray); //new string()方法可以把字符数组直接拼成字符串
+        //Console.WriteLine(result);
 
-        for (int i = 0; i < nums.Length - 1; i++)
+        //string result1 = string.Join(",", valueArray); //对数组中每个元素之间加入","
+        //Console.WriteLine(result1);
+
+        //string[] strArr = result1.Split(','); //按','分割字符串形成字符串数组
+        //foreach (var item in strArr)
+        //{
+        //    Console.WriteLine($"-- {item}");
+        //}
+
+        //把每个单词反转为镜像但不改变顺序
+        string text = "The quick brown fox jumps over the lazy dog";
+        Console.WriteLine(text);
+        string[] splitTxt = text.Split(' ');
+
+        for (int i = 0; i < splitTxt.Length; i++)
         {
-            bool swapped = false; //每轮开始默认没有发生交换
-            for (int j = 0; j < nums.Length - 1 - i; j++) //每次排序完成当前数已经位于数组最末尾了，所以可以剔除比较
-            {
-                if (nums[j] < nums[j + 1])
-                {
-                    int temp = nums[j];
-                    nums[j] = nums[j + 1];
-                    nums[j + 1] = temp;
-                    swapped = true; //发生了交换
-                    for (int y = 0; y < nums.Length; y++)
-                    {
-                        string output = y == (nums.Length - 1) ? $"{nums[y]}\n" : $"{nums[y]}, ";
-                        Console.Write(output); //展示逐步比较数字的过程，并打印出数字串
-                    }
-                }
-                //for (int y = 0; y < nums.Length; y++)
-                //{
-                //    string output = y == (nums.Length - 1) ? $"{nums[y]}\n" : $"{nums[y]}, ";
-                //    Console.Write(output); //展示逐步比较数字的过程，并打印出数字串
-                //}
-            }
-            if (!swapped)
-            {
-                break; //如果一整个循环比较都没有发生交换，就证明数组已经排序完成，提前结束
-            }
-            Console.Write("A\n");
+            char[] charArr = splitTxt[i].ToCharArray();
+            Array.Reverse(charArr);
+            string txt = new string(charArr);
+            splitTxt[i] = txt;
         }
+        text = string.Join(' ', splitTxt);
+        Console.WriteLine(text);
+
+        //char[] txtArr = text.ToCharArray(); //字符串转字符数组
+        //Array.Reverse(txtArr); //反转数组
+        //string mirror = new string(txtArr); //使用string构造函数把字符数组转换为字符串
+        //Console.WriteLine(mirror);
     }
 
     public class Student
