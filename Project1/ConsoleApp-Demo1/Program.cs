@@ -510,6 +510,23 @@ foreach (var array in myArray)
     Console.WriteLine($"-- {array}");
 }
 #endregion
+
+#region 数组操作练习2
+//测试：把每个单词反转为镜像但不改变顺序
+string text = "The quick brown fox jumps over the lazy dog";
+Console.WriteLine(text);
+string[] splitTxt = text.Split(' '); //根据空格分割句子得到每个单词
+
+for (int i = 0; i < splitTxt.Length; i++)
+{
+    char[] charArr = splitTxt[i].ToCharArray(); //把每个单词装入字符数组
+    Array.Reverse(charArr); //反转单词字母顺序
+    string txt = new string(charArr); //把反转的字符构建为字符串
+    splitTxt[i] = txt;
+}
+text = string.Join(' ', splitTxt); //把反转后的单词字符数组按照每个元素之间加入一个空格的格式拼接成字符串
+Console.WriteLine(text);
+#endregion
 #endif
 
 using ConsoleApp_Demo1;
@@ -522,40 +539,14 @@ class Program
 {
     public static void Main()
     {
-        //string value = "ABC123";
-        //char[] valueArray = value.ToCharArray();
-        //Array.Reverse(valueArray);
-        //string result = new string(valueArray); //new string()方法可以把字符数组直接拼成字符串
-        //Console.WriteLine(result);
-
-        //string result1 = string.Join(",", valueArray); //对数组中每个元素之间加入","
-        //Console.WriteLine(result1);
-
-        //string[] strArr = result1.Split(','); //按','分割字符串形成字符串数组
-        //foreach (var item in strArr)
-        //{
-        //    Console.WriteLine($"-- {item}");
-        //}
-
-        //把每个单词反转为镜像但不改变顺序
-        string text = "The quick brown fox jumps over the lazy dog";
-        Console.WriteLine(text);
-        string[] splitTxt = text.Split(' ');
-
-        for (int i = 0; i < splitTxt.Length; i++)
+        string orderStream = "B123,C234,A345,C15,B177,G3003,C235,B179";
+        string[] orderArr = orderStream.Split(',');
+        Array.Sort(orderArr);
+        foreach (var orderID in orderArr)
         {
-            char[] charArr = splitTxt[i].ToCharArray();
-            Array.Reverse(charArr);
-            string txt = new string(charArr);
-            splitTxt[i] = txt;
+            string output = orderID.Length == 4 ? orderID : $"{orderID}\t - Error";
+            Console.WriteLine(output);
         }
-        text = string.Join(' ', splitTxt);
-        Console.WriteLine(text);
-
-        //char[] txtArr = text.ToCharArray(); //字符串转字符数组
-        //Array.Reverse(txtArr); //反转数组
-        //string mirror = new string(txtArr); //使用string构造函数把字符数组转换为字符串
-        //Console.WriteLine(mirror);
     }
 
     public class Student
